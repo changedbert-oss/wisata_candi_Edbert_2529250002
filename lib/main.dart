@@ -34,7 +34,7 @@ class MainApp extends StatelessWidget {
       ),
 
       home: SignInScreen(),
-      // home: DetailScreen(candi: candiList[0]),
+      // home: DetailScreen(candi: candiList[0]), jjj
     );
   }
 }
