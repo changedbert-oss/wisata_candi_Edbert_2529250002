@@ -182,7 +182,7 @@ class DetailScreen extends StatelessWidget {
                         'Tap Untuk Memperbesar',
                         style: TextStyle(fontSize: 12, color: Colors.black54),
                       ),
-                    ], //aku gay
+                    ], //hai
                   ),
                 ),
               ],
