@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/candi.dart';
 
 import '../data/candi_data.dart';
-import '../widgets/Itemcard.dart';
+import '../widgets/Item_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

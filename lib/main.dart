@@ -4,7 +4,7 @@ import '../Screens/home_screen.dart';
 import './Screens/search_screen.dart';
 import '../Screens/favorite_screen.dart';
 
-import '../Screens/profile.dart';
+import '../Screens/profile_screen.dart';
 
 void main() {
   runApp(const MainApp());
