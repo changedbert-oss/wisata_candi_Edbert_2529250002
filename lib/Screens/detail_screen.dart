@@ -9,13 +9,11 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Scaffold(
       body: Column(
         children: [
           Stack(
             children: [
-              //images utama
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: ClipRRect(
@@ -55,7 +53,6 @@ class DetailScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: 16),
-                // info atas (nama candi dan tombol favorite)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -73,7 +70,6 @@ class DetailScreen extends StatelessWidget {
                   ],
                 ),
 
-                // info tengah (lokasi, dibanguan , tipe)
                 SizedBox(height: 16),
                 Row(
                   children: [
@@ -120,9 +116,7 @@ class DetailScreen extends StatelessWidget {
                 SizedBox(height: 16),
                 Divider(color: Colors.deepPurple.shade100),
                 SizedBox(height: 16),
-                // info bawah (deskripsi)
 
-                // DetailGallery
                 Padding(
                   padding: const EdgeInsets.all(15),
                   child: Column(

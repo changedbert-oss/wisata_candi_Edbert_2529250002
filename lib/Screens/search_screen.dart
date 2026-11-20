@@ -11,20 +11,17 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  // TODO: 1. Deklarasikan variabel yang dibutuhkan
   final List<Candi> _filteredCandis = candiList;
+
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // TODO: 2. Buat AppBar dengan judul Pencarian Candi
       appBar: AppBar(title: Text('Pencarian Candi')),
-      // TODO: 3. Buat Body berupa Column
       body: Column(
         children: [
-          // TODO: 4. Buat TextField pencarian sebagai anak dari Column
           Padding(
             padding: EdgeInsets.all(16.0),
             child: Container(
@@ -34,11 +31,9 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               child: TextField(
                 autofocus: false,
-                // TODO: 6. Implementasi fitur pencarian
                 decoration: InputDecoration(
                   hintText: 'Cari candi...',
                   prefixIcon: Icon(Icons.search),
-                  // TODO: 7. Implementasi pemasangan input
                   border: InputBorder.none,
                   focusedBorder: OutlineInputBorder(
                     borderSide: BorderSide(color: Colors.deepPurple),
@@ -51,7 +46,6 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
-          // TODO: 5. Buat ListView hasil pencarian sebagai anak dari Column
           Expanded(
             child: ListView.builder(
               itemCount: _filteredCandis.length,
@@ -87,7 +81,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                             ),
                             SizedBox(height: 4),
-                            Text(candi.location), 
+                            Text(candi.location),
                           ],
                         ),
                       ),
