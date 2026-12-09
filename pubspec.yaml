@@ -1,18 +1,20 @@
-name: sebelum_uts
+name: wisata_candi
 description: "A new Flutter project."
 publish_to: "none"
-version: 1.0.0+1
+version: 0.1.0+1
 
 environment:
-  sdk: ^3.13.5
+  sdk: ^3.13.3
 
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.0.0
-  cached_network_image: ^4.0.7
+
+  cupertino_icons: ^2.0.0
+  cached_network_image: ^4.0.5
   shared_preferences: ^2.5.6
   encrypt: ^5.0.3
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:
@@ -24,3 +26,11 @@ flutter:
 
   assets:
     - images/
+
+  # fonts:
+  #   - family: bikin nama sendiri
+  #     fonts:
+  #       - asset: fonts/BikinNamaSendiri.ttf
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: fonts/Poppins-Regular.ttf
