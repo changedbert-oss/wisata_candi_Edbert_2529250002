@@ -140,7 +140,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.deepPurple,
-                      ),
+                      ),    
                       children: [
                         TextSpan(
                           text: 'Masuk di sini.',
