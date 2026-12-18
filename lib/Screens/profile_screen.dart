@@ -114,7 +114,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       final keyString = prefs.getString('key') ?? '';
       final ivString = prefs.getString('iv') ?? '';
-
       final encryptedName = prefs.getString('fullname') ?? '';
       final encryptedUsername = prefs.getString('username') ?? '';
 
@@ -127,11 +126,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       final key = encrypt.Key.fromBase64(keyString);
       final iv = encrypt.IV.fromBase64(ivString);
-
       final encrypter = encrypt.Encrypter(encrypt.AES(key));
 
       final decryptedName = encrypter.decrypt64(encryptedName, iv: iv);
-
       final decryptedUsername = encrypter.decrypt64(encryptedUsername, iv: iv);
 
       if (!mounted) return;
@@ -162,7 +159,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
 
     final keys = prefs.getKeys();
-
     int count = 0;
 
     for (final key in keys) {
@@ -178,19 +174,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-
   void signIn() async {
     await Navigator.pushNamed(context, '/signin');
-
 
     if (!mounted) return;
     await loadUserData();
   }
 
-
   Future<void> signOut() async {
     final prefs = await SharedPreferences.getInstance();
-
     await prefs.setBool('isSignedIn', false);
 
     if (!mounted) return;
@@ -203,9 +195,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-
   Future<void> editFullName() async {
-
     final newName = await showDialog<String>(
       context: context,
       builder: (dialogContext) {
@@ -219,9 +209,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     try {
       final prefs = await SharedPreferences.getInstance();
-
       final keyString = prefs.getString('key') ?? '';
-
       final ivString = prefs.getString('iv') ?? '';
 
       if (keyString.isEmpty || ivString.isEmpty) {
@@ -230,14 +218,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       final key = encrypt.Key.fromBase64(keyString);
       final iv = encrypt.IV.fromBase64(ivString);
-
       final encrypter = encrypt.Encrypter(encrypt.AES(key));
 
       final encryptedName = encrypter.encrypt(newName.trim(), iv: iv);
       await prefs.setString('fullname', encryptedName.base64);
 
       if (!mounted) return;
-
 
       setState(() {
         fullName = newName.trim();
@@ -359,5 +345,4 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
-
 

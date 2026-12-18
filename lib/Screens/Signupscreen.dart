@@ -11,14 +11,12 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
-
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
   String _errorText = '';
   bool _obscurePassword = true;
-
 
   void _signUp() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -65,10 +63,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     if (!mounted) return;
 
-
     Navigator.pushReplacementNamed(context, '/signin');
   }
-
 
   @override
   void dispose() {
@@ -140,7 +136,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.deepPurple,
-                      ),    
+                      ),
                       children: [
                         TextSpan(
                           text: 'Masuk di sini.',
