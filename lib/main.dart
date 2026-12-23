@@ -1,28 +1,25 @@
 import 'package:flutter/material.dart';
-
-import '../Screens/home_screen.dart';
-import './Screens/search_screen.dart';
-import '../Screens/favorite_screen.dart';
-
-import '../Screens/profile_screen.dart';
+import 'package:wisata_candi/Screens/SignInScreen.dart';
+import 'package:wisata_candi/Screens/Signupscreen.dart';
+import 'package:wisata_candi/Screens/favorite_screen.dart';
+import 'package:wisata_candi/Screens/home_screen.dart';
+import 'package:wisata_candi/Screens/profile_screen.dart';
+import 'package:wisata_candi/Screens/search_screen.dart';
+import 'package:wisata_candi/data/candi_data.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const MyApp());
 }
 
-class MainApp extends StatefulWidget {
-  const MainApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-  @override
-  State<MainApp> createState() => _MainAppState();
-}
-
-class _MainAppState extends State<MainApp> {
+  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       title: 'Wisata Candi',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         appBarTheme: const AppBarTheme(
           iconTheme: IconThemeData(color: Colors.deepPurple),
@@ -32,12 +29,20 @@ class _MainAppState extends State<MainApp> {
             fontWeight: FontWeight.bold,
           ),
         ),
+
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepPurple,
-        ).copyWith(primary: Colors.deepPurple, surface: Colors.deepPurple[50]),
+        ).copyWith(primary: Colors.deepPurple, surface: Colors.deepPurple[100]),
         useMaterial3: true,
       ),
-      home: const MainScreen(),
+      // home: SignUpScreen(),
+      home: MainScreen(),
+      initialRoute: '/',
+      routes: {
+        '/homescreen': (context) => const HomeScreen(),
+        '/signin': (context) => SignInScreen(),
+        '/signup': (context) => SignUpScreen(),
+      },
     );
   }
 }
@@ -50,24 +55,22 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  // TODO: 1. Deklarasikan variabel
+  //TODO: 1. Deklarasi Variabel
   int _currentIndex = 0;
   final List<Widget> _children = [
-    const HomeScreen(),
-    const SearchScreen(),
-    const FavoriteScreen(),
-    const ProfileScreen(),
+    HomeScreen(),
+    SearchScreen(),
+    FavoriteScreen(),
+    ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // TODO: 2. Buat properti body berupa widget yang ditampilkan
+      // TODO: 2. Buat Properti body berupa widget yang ditampilkan
       body: _children[_currentIndex],
-
-      // TODO: 3. Buat properti bottomNavigationBar dengan nilai Theme
+      // TODO: 3. Buat Properti bottom Navigation Bar dengan nilai theme
       bottomNavigationBar: Theme(
-        // TODO: 4. Buat data dan child dari Theme
         data: Theme.of(context).copyWith(canvasColor: Colors.deepPurple[50]),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
@@ -76,10 +79,10 @@ class _MainScreenState extends State<MainScreen> {
               _currentIndex = index;
             });
           },
-          items: const [
+          items: [
             BottomNavigationBarItem(
               icon: Icon(Icons.home, color: Colors.deepPurple),
-              label: 'Home',
+              label: 'home',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.search, color: Colors.deepPurple),
@@ -99,6 +102,7 @@ class _MainScreenState extends State<MainScreen> {
           showUnselectedLabels: true,
         ),
       ),
+      // TODO: 4. Buat Data dan child dari theme
     );
   }
 }
